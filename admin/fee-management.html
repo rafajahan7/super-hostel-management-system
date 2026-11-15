@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hostel Fee Management</title>
+    <link rel="stylesheet" href="../css/accountant.css">
+</head>
+<body>
+
+    <nav class="sidebar">
+        <h2>Super Hostel</h2>
+        <p>ACCOUNTANT PANEL</p>
+
+        <a href="accountant.html">Dashboard</a>
+        <a href="fee-management.html" class="active">Fee Management</a>
+        <a href="service-charges.html">Service Charges</a>
+        <a href="monthly-report.html">Monthly Report</a>
+        <a href="index.html">Visit Homepage</a>
+        <a href="login.html">Log Out</a>
+    </nav>
+
+    <div class="main">
+
+        <div class="topbar">
+            <div>
+                <h2>Hostel Fee Management</h2>
+                <p>Record fee payments and track outstanding balances.</p>
+            </div>
+
+            <div>
+                <h4>Hostel Accountant</h4>
+                <small>Accountant Panel</small>
+            </div>
+        </div>
+
+        <section class="management" id="payment">
+            <div class="heading">
+                <div>
+                    <h2>Record a Payment</h2>
+                    <p>Choose a student and enter the amount received.</p>
+                </div>
+            </div>
+
+            <form action="#" method="post">
+
+                <div class="form-group">
+                    <label for="student">Student</label>
+                    <select id="student" name="student">
+                    <option value="1">Rafa Jahan (Room 201)</option>
+                    <option value="2">Oindrila Chakrabarty (Room 202)</option>
+                    <option value="3">Nusrat Jahan (Room 205)</option>
+                    <option value="4">Sanjida Akter (Room 209)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="amount">Amount Paid (Tk)</label>
+                    <input type="number" id="amount" name="amount" min="0" placeholder="Enter the amount">
+                </div>
+
+                <div class="form-group">
+                    <label for="paydate">Payment Date</label>
+                    <input type="date" id="paydate" name="paydate">
+                </div>
+
+                <div class="form-group">
+                    <label for="method">Payment Method</label>
+                    <select id="method" name="method">
+                        <option value="Cash">Cash</option>
+                        <option value="Bank Transfer">Bank Transfer</option>
+                        <option value="bKash">bKash</option>
+                    </select>
+                </div>
+
+                <button type="button" id="saveBtn" class="submit-button">Save Payment</button>
+                <button type="reset" class="reset-button">Reset</button>
+
+                <p id="message" class="message"></p>
+            </form>
+        </section>
+
+        <section class="management" id="balances">
+            <div class="heading">
+                <div>
+                    <h2>Student Balances</h2>
+                    <p>Hostel fee paid and outstanding for each student.</p>
+                </div>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                    <tr>
+                        <th>User ID</th>
+                        <th>User Name</th>
+                        <th>Room</th>
+                        <th>Total Fee (Tk)</th>
+                        <th>Paid (Tk)</th>
+                        <th>Outstanding (Tk)</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr>
+                        <td>1</td>
+                        <td id="name1">Rafa Jahan</td>
+                        <td>201</td>
+                        <td id="total1">12000</td>
+                        <td id="paid1">12000</td>
+                        <td id="due1">0</td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td id="name2">Oindrila Chakrabarty</td>
+                        <td>202</td>
+                        <td id="total2">12000</td>
+                        <td id="paid2">8000</td>
+                        <td id="due2">4000</td>
+                    </tr>
+                    <tr>
+                        <td>3</td>
+                        <td id="name3">Nusrat Jahan</td>
+                        <td>205</td>
+                        <td id="total3">12000</td>
+                        <td id="paid3">5000</td>
+                        <td id="due3">7000</td>
+                    </tr>
+                    <tr>
+                        <td>4</td>
+                        <td id="name4">Sanjida Akter</td>
+                        <td>209</td>
+                        <td id="total4">12000</td>
+                        <td id="paid4">0</td>
+                        <td id="due4">12000</td>
+                    </tr>
+                    </tbody>
+                    <tfoot>
+                    <tr>
+                        <td colspan="3">Total</td>
+                        <td id="sumTotal">48000</td>
+                        <td id="sumPaid">25000</td>
+                        <td id="sumDue">23000</td>
+                    </tr>
+                    </tfoot>
+                </table>
+            </div>
+        </section>
+
+        <section class="management" id="history">
+            <div class="heading">
+                <div>
+                    <h2>Payment History</h2>
+                    <p>Payments recorded in this session.</p>
+                </div>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>User Name</th>
+                        <th>Amount (Tk)</th>
+                        <th>Method</th>
+                    </tr>
+                    </thead>
+                    <tbody id="historyBody">
+                    </tbody>
+                </table>
+            </div>
+            <p id="emptyNote" class="message">No payments recorded yet.</p>
+        </section>
+
+        <footer>
+            <p>Super Hostel Management System</p>
+            <small>Accountant Panel</small>
+        </footer>
+
+    </div>
+
+    <script src="../js/fee-management.js"></script>
+</body>
+</html>

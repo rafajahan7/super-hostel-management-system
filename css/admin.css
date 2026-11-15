@@ -1,0 +1,336 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f4f7fb;
+    color: #333;
+}
+
+
+.sidebar {
+    width: 204px;
+    height: 100vh;
+    background-color: #173653;
+    color: white;
+    position: fixed;
+    top: 0;
+    left: 0;
+    padding: 20px;
+    box-sizing: border-box;
+    
+}
+
+.sidebar h2 {
+    font-size: 21px;
+}
+
+.sidebar p {
+    color: #b8cbd9;
+    font-size: 12px;
+    margin-bottom: 30px;
+}
+
+.sidebar a {
+    display: block;
+    color: white;
+    text-decoration: none;
+    padding: 12px 8px;
+    margin-bottom: 5px;
+    border-radius: 5px;
+    font-size: 14px;
+}
+
+.sidebar a:hover {
+    background-color: #245b83;
+}
+
+
+.main {
+    margin-left: 204px;
+    padding: 25px;
+}
+
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    background-color: white;
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 25px;
+}
+
+.topbar h2 {
+    margin-top: 0;
+    color: #173653;
+}
+
+.topbar p {
+    margin-bottom: 0;
+    color: #666;
+}
+
+.topbar h4 {
+    margin-bottom: 5px;
+    color: #245b83;
+}
+
+
+.welcome {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+    background-color: white;
+    padding: 25px;
+    border-radius: 8px;
+    margin-bottom: 25px;
+}
+
+.welcome h1 {
+    color: #173653;
+}
+
+.welcome p {
+    line-height: 1.7;
+}
+
+.image {
+    width: 40%;
+    max-width: 350px;
+    height: 220px;
+    border-radius: 8px;
+}
+
+
+.viewButton,
+.add {
+    display: inline-block;
+    background-color: #245b83;
+    color: white;
+    text-decoration: none;
+    padding: 10px 14px;
+    border: none;
+    border-radius: 5px;
+    margin: 5px 3px 5px 0;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.viewButton:hover,
+.add:hover {
+    background-color: #173653;
+}
+
+button {
+    background-color: #245b83;
+    color: white;
+    padding: 7px 10px;
+    border: none;
+    border-radius: 4px;
+    margin: 2px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #173653;
+}
+
+
+.cards {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.card1 {
+    background-color: white;
+    padding: 20px;
+    flex:1;
+    min-width: 140px;
+    border-radius: 8px;
+    box-sizing: border-box;
+}
+
+.card1 p {
+    color: #666;
+    margin-top: 0;
+}
+
+.card1 h2 {
+    color: #173653;
+    font-size: 28px;
+    margin: 10px 0;
+}
+
+.card1 small {
+    color: #777;
+}
+
+
+.management {
+    background-color: white;
+    padding: 22px;
+    border-radius: 8px;
+    margin-bottom: 25px;
+}
+
+.heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.heading h2 {
+    color: #173653;
+    margin-top: 0;
+}
+
+.heading p {
+    color: #666;
+    margin-bottom: 0;
+}
+
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 600px;
+}
+
+th {
+    background-color: #173653;
+    color: white;
+    text-align: left;
+}
+
+th,
+td {
+    padding: 13px 10px;
+    border-bottom: 1px solid #ddd;
+    font-size: 13px;
+}
+
+tr:hover {
+    background-color: #f4f7fb;
+}
+
+
+.status {
+    display: inline-block;
+    padding: 5px 9px;
+    border-radius: 12px;
+    font-size: 12px;
+}
+
+.active {
+    background-color: #d8f3df;
+    color: #23733c;
+}
+
+.inactive {
+    background-color: #f9dddd;
+    color: #a32929;
+}
+
+
+.quickLinks {
+    display: flex;
+    gap: 20px;
+}
+
+.quickCard {
+    flex: 1;
+    min-width: 200px;
+    background-color: #f4f7fb;
+    padding: 20px;
+    
+    
+}
+
+.quickCard h3 {
+    color: #173653;
+}
+
+.quickCard p {
+    color: #666;
+    line-height: 1.6;
+}
+
+
+.about {
+    background-color: white;
+    padding: 25px;
+    border-radius: 8px;
+    margin-bottom: 25px;
+}
+
+.about h2 {
+    color: #173653;
+}
+
+.about p {
+    line-height: 1.7;
+}
+
+
+footer {
+    text-align: center;
+    background-color: #173653;
+    color: white;
+    padding: 18px;
+    border-radius: 8px;
+    font-size: 13px;
+}
+
+
+@media (max-width: 600px) {
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+    }
+
+    .sidebar p {
+        margin-bottom: 10px;
+    }
+
+    .main {
+        margin-left: 0;
+        padding: 12px;
+    }
+
+    .topbar,
+    .heading {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .welcome {
+        padding: 18px;
+    }
+
+    .welcome h1 {
+        font-size: 25px;
+    }
+
+    .management {
+        padding: 15px;
+    }
+
+    .quickLinks {
+        flex-direction: column;
+    }
+}
+
+
+
+
