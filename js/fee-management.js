@@ -1,73 +1,145 @@
-// fee-management.js - Hostel Fee Management (Accountant)
+function updateMonthTable() {
+    var year = Number(document.getElementById("year").value);
+    var html = "";
 
-// Add up all students and show the totals in the footer row
-function updateSummary() {
-    let sumTotal = 0;
-    let sumPaid = 0;
-    let sumDue = 0;
+    for (var m = 0; m < monthNames.length; m++) {
+        var list = getFees(monthNames[m] + " " + year);
+        var paid = 0;
 
-    for (let i = 1; i <= 4; i++) {
-        sumTotal = sumTotal + Number(document.getElementById("total" + i).innerHTML);
-        sumPaid = sumPaid + Number(document.getElementById("paid" + i).innerHTML);
-        sumDue = sumDue + Number(document.getElementById("due" + i).innerHTML);
+        for (var i = 0; i < list.length; i++) {
+            paid = paid + list[i];
+        }
+
+        var total = monthlyFee * students.length;
+        html += "<tr><td>" + monthNames[m] + " " + year + "</td><td>" + total +
+            "</td><td>" + paid + "</td><td>" + (total - paid) + "</td></tr>";
     }
 
+    document.getElementById("monthTitle").innerHTML = "Month-wise Fee Summary - " + year;
+    document.getElementById("monthBody").innerHTML = html;
+}
+
+function showHistory() {
+    var list = accountantData.payments;
+    var html = "";
+
+    for (var i = 0; i < list.length; i++) {
+        html += "<tr><td>" + list[i].date + "</td><td>" + list[i].month + "</td><td>" + list[i].name +
+            "</td><td>" + list[i].amount + "</td><td>" + list[i].method + "</td></tr>";
+    }
+
+    document.getElementById("historyBody").innerHTML = html;
+
+    if (list.length == 0) {
+        document.getElementById("emptyNote").innerHTML = "No payments recorded yet.";
+    }
+    else {
+        document.getElementById("emptyNote").innerHTML = "";
+    }
+}
+
+function showMonth() {
+    var key = chosenKey();
+    var message = document.getElementById("message");
+
+    if (key == "") {
+        showMessage(message, "Please enter a year between 2000 and 2100.", "error");
+        return;
+    }
+
+    var list = getFees(key);
+    var html = "";
+    var sumTotal = 0;
+    var sumPaid = 0;
+    var sumDue = 0;
+
+    for (var i = 0; i < students.length; i++) {
+        var paid = list[i];
+        var due = monthlyFee - paid;
+
+        sumTotal = sumTotal + monthlyFee;
+        sumPaid = sumPaid + paid;
+        sumDue = sumDue + due;
+
+        html += "<tr><td>" + students[i].id + "</td><td>" + students[i].name + "</td><td>" + students[i].room +
+            "</td><td>" + monthlyFee + "</td><td>" + paid + "</td><td>" + due + "</td></tr>";
+    }
+
+    document.getElementById("balanceBody").innerHTML = html;
     document.getElementById("sumTotal").innerHTML = sumTotal;
     document.getElementById("sumPaid").innerHTML = sumPaid;
     document.getElementById("sumDue").innerHTML = sumDue;
+    document.getElementById("balanceTitle").innerHTML = "Student Balances - " + key;
+
+    showMessage(message, "", "");
+    updateMonthTable();
+    showHistory();
 }
 
-// Runs when the Save Payment button is clicked
 function savePayment() {
-    // 1. Read the values typed by the user
-    let id = document.getElementById("student").value;
-    let amount = Number(document.getElementById("amount").value);
-    let payDate = document.getElementById("paydate").value;
-    let method = document.getElementById("method").value;
-    let message = document.getElementById("message");
+    var key = chosenKey();
+    var index = Number(document.getElementById("student").value) - 1;
+    var amount = Number(document.getElementById("amount").value);
+    var payDate = document.getElementById("paydate").value;
+    var method = document.getElementById("method").value;
+    var message = document.getElementById("message");
 
-    // 2. Check the input
+    if (key == "") {
+        showMessage(message, "Please enter a year between 2000 and 2100.", "error");
+        return;
+    }
+
     if (amount <= 0) {
-        message.innerHTML = "<span class='error'>Please enter an amount greater than 0.</span>";
-        return;
-    }
-    if (payDate === "") {
-        message.innerHTML = "<span class='error'>Please choose the payment date.</span>";
+        showMessage(message, "Please enter an amount greater than 0.", "error");
         return;
     }
 
-    // 3. Read this student's row from the table
-    let name = document.getElementById("name" + id).innerHTML;
-    let total = Number(document.getElementById("total" + id).innerHTML);
-    let paid = Number(document.getElementById("paid" + id).innerHTML);
-    let due = total - paid;
-
-    if (due === 0) {
-        message.innerHTML = "<span class='error'>" + name + " has already paid the full fee.</span>";
+    if (payDate == "") {
+        showMessage(message, "Please choose the payment date.", "error");
         return;
     }
+
+    var list = getFees(key);
+    var name = students[index].name;
+    var paid = list[index];
+    var due = monthlyFee - paid;
+
+    if (due == 0) {
+        showMessage(message, name + " has already paid the full fee for " + key + ".", "error");
+        return;
+    }
+
     if (amount > due) {
-        message.innerHTML = "<span class='error'>Amount is more than the outstanding balance of Tk " + due + " for " + name + ".</span>";
+        showMessage(message, "Amount is more than the outstanding balance of Tk " + due + " for " + name + " in " + key + ".", "error");
         return;
     }
 
-    // 4. Update the balance
     paid = paid + amount;
-    due = total - paid;
-    document.getElementById("paid" + id).innerHTML = paid;
-    document.getElementById("due" + id).innerHTML = due;
+    due = monthlyFee - paid;
+    list[index] = paid;
 
-    // 5. Add one row to the payment history
-    let historyBody = document.getElementById("historyBody");
-    historyBody.innerHTML = historyBody.innerHTML +
-        "<tr><td>" + payDate + "</td><td>" + name + "</td><td>" + amount + "</td><td>" + method + "</td></tr>";
-    document.getElementById("emptyNote").innerHTML = "";
+    accountantData.payments.push({
+        date: payDate,
+        month: key,
+        name: name,
+        amount: amount,
+        method: method
+    });
 
-    // 6. Update the totals and show a message
-    updateSummary();
-    console.log("Payment saved:", name, amount);
-    message.innerHTML = `<span class='success'>Payment of Tk ${amount} saved for ${name}. Outstanding balance: Tk ${due}.</span>`;
+    showMonth();
+    showMessage(message, "Payment of Tk " + amount + " saved for " + name + " (" + key + "). Outstanding balance: Tk " + due + ".", "success");
     document.getElementById("amount").value = "";
 }
 
-document.getElementById("saveBtn").addEventListener("click", savePayment);
+document.getElementById("saveBtn").onclick = savePayment;
+document.getElementById("month").onchange = showMonth;
+document.getElementById("year").onchange = showMonth;
+document.getElementById("year").oninput = function () {
+    if (chosenKey() != "") {
+        showMonth();
+    }
+};
+
+fillMonths();
+fillStudents();
+showMonth();

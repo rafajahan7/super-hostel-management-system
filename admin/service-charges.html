@@ -38,25 +38,53 @@
             <div class="heading">
                 <div>
                     <h2>Calculate Service Charges</h2>
-                    <p>Enter the services used by a student this month.</p>
+                    <p>Choose the month, year and student, tick the meals taken and enter the other services.</p>
                 </div>
             </div>
 
             <form action="#" method="post">
 
                 <div class="form-group">
-                    <label for="student">Student</label>
-                    <select id="student" name="student">
-                    <option value="1">Rafa Jahan (Room 201)</option>
-                    <option value="2">Oindrila Chakrabarty (Room 202)</option>
-                    <option value="3">Nusrat Jahan (Room 205)</option>
-                    <option value="4">Sanjida Akter (Room 209)</option>
+                    <label for="month">Month</label>
+                    <select id="month" name="month">
                     </select>
                 </div>
 
                 <div class="form-group">
+                    <label for="year">Year</label>
+                    <input type="number" id="year" name="year" min="2000" max="2100" value="2026">
+                </div>
+
+                <div class="form-group">
+                    <label for="student">Student</label>
+                    <select id="student" name="student">
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Meal Counting for 30 Days (tick = meal taken, untick = meal off)</label>
+                    <div class="table-container meal-table">
+                        <table>
+                            <thead>
+                            <tr>
+                                <th>Day</th>
+                                <th>Breakfast</th>
+                                <th>Lunch</th>
+                                <th>Dinner</th>
+                            </tr>
+                            </thead>
+                            <tbody id="mealBody">
+                            </tbody>
+                        </table>
+                    </div>
+                    <p id="mealCount" class="message"></p>
+                    <button type="button" id="allOnBtn" class="reset-button">Tick All Meals</button>
+                    <button type="button" id="allOffBtn" class="reset-button">Untick All Meals</button>
+                </div>
+
+                <div class="form-group">
                     <label for="meals">Number of Meals (Tk 40 per meal)</label>
-                    <input type="number" id="meals" name="meals" min="0" value="0">
+                    <input type="number" id="meals" name="meals" value="0" readonly>
                 </div>
 
                 <div class="form-group">
@@ -75,42 +103,45 @@
                 </div>
 
                 <button type="button" id="calcBtn" class="submit-button">Calculate</button>
-                <button type="reset" class="reset-button">Reset</button>
+                <button type="button" id="resetBtn" class="reset-button">Reset</button>
 
                 <div id="result" class="result-box"></div>
             </form>
         </section>
 
-        <section class="management" id="rates">
+        <section class="management" id="allCharges">
             <div class="heading">
                 <div>
-                    <h2>Service Rates</h2>
-                    <p>Current charges for paid hostel services.</p>
+                    <h2 id="allTitle">Service Charges of All Students</h2>
+                    <p>Meals, laundry, room cleaning and other charges of every student, with the total.</p>
                 </div>
             </div>
 
             <div class="table-container">
                 <table>
+                    <thead>
                     <tr>
-                        <th>Service</th>
-                        <th>Charged Per</th>
-                        <th>Rate (Tk)</th>
+                        <th>Student</th>
+                        <th>Room</th>
+                        <th>Meals (Tk)</th>
+                        <th>Laundry (Tk)</th>
+                        <th>Room Cleaning (Tk)</th>
+                        <th>Other (Tk)</th>
+                        <th>Total Service Charge (Tk)</th>
                     </tr>
+                    </thead>
+                    <tbody id="allBody">
+                    </tbody>
+                    <tfoot>
                     <tr>
-                        <td>Food and Meals</td>
-                        <td>Meal</td>
-                        <td>40</td>
+                        <td colspan="2">Total</td>
+                        <td id="sumMeals">0</td>
+                        <td id="sumLaundry">0</td>
+                        <td id="sumCleaning">0</td>
+                        <td id="sumOther">0</td>
+                        <td id="sumTotal">0</td>
                     </tr>
-                    <tr>
-                        <td>Laundry Service</td>
-                        <td>Kilogram</td>
-                        <td>40</td>
-                    </tr>
-                    <tr>
-                        <td>Room Cleaning</td>
-                        <td>Request</td>
-                        <td>50</td>
-                    </tr>
+                    </tfoot>
                 </table>
             </div>
         </section>
@@ -122,6 +153,7 @@
 
     </div>
 
+    <script src="../js/accountant-data.js"></script>
     <script src="../js/service-charges.js"></script>
 </body>
 </html>

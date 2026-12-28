@@ -1,41 +1,33 @@
-// monthly-report.js - Monthly Financial Report (Accountant)
-// The numbers below are sample data. A database will give the real numbers later.
-
-let collected = 0;
-let outstanding = 0;
-let meals = 0;
-let other = 0;
-
-// Put the sample data of the chosen month into the variables
-function loadData(month) {
-    if (month === "October") {
-        collected = 25000;
-        outstanding = 23000;
-        meals = 5400;
-        other = 1080;
-    } else if (month === "September") {
-        collected = 36000;
-        outstanding = 12000;
-        meals = 6000;
-        other = 1200;
-    } else {
-        collected = 30000;
-        outstanding = 18000;
-        meals = 4800;
-        other = 1000;
-    }
-}
-
-// Runs when the Generate Report button is clicked
 function showReport() {
-    let month = document.getElementById("month").value;
-    loadData(month);
+    var key = chosenKey();
 
-    let service = meals + other;
-    let totalIncome = collected + service;
-    console.log("Report for", month, "total income:", totalIncome);
+    if (key == "") {
+        document.getElementById("reportTitle").innerHTML = "Please enter a year between 2000 and 2100.";
+        return;
+    }
 
-    document.getElementById("reportTitle").innerHTML = "Summary for " + month + " 2026";
+    var collected = 0;
+    var fees = getFees(key);
+
+    for (var i = 0; i < fees.length; i++) {
+        collected = collected + fees[i];
+    }
+
+    var outstanding = monthlyFee * students.length - collected;
+
+    var meals = 0;
+    var other = 0;
+    var services = getService(key);
+
+    for (var j = 0; j < services.length; j++) {
+        meals = meals + countMeals(services[j].meals) * mealRate;
+        other = other + services[j].laundry * laundryRate + services[j].cleaning * cleaningRate + services[j].other;
+    }
+
+    var service = meals + other;
+    var totalIncome = collected + service;
+
+    document.getElementById("reportTitle").innerHTML = "Summary for " + key;
 
     document.getElementById("collected").innerHTML = "Tk " + collected;
     document.getElementById("outstanding").innerHTML = "Tk " + outstanding;
@@ -48,7 +40,7 @@ function showReport() {
     document.getElementById("rowTotal").innerHTML = totalIncome;
 }
 
-document.getElementById("generateBtn").addEventListener("click", showReport);
+document.getElementById("generateBtn").onclick = showReport;
 
-// Show the first month when the page opens
+fillMonths();
 showReport();

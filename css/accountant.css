@@ -308,6 +308,36 @@ select:focus {
 }
 
 
+/* Meal counting table (service charges) */
+
+.meal-table {
+    max-height: 320px;
+    overflow-y: auto;
+    border: 1px solid #d5dfe8;
+    border-radius: 6px;
+    margin-bottom: 10px;
+}
+
+.meal-table table {
+    min-width: 0;
+}
+
+.meal-table th {
+    position: sticky;
+    top: 0;
+}
+
+.meal-table input {
+    width: 18px;
+    height: 18px;
+    padding: 0;
+}
+
+input[readonly] {
+    background-color: #f4f7fb;
+}
+
+
 /* Quick links (dashboard) */
 
 .quickLinks {
