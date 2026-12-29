@@ -73,7 +73,7 @@
 
             <div class="card1">
                 <p>Staff Tasks</p>
-                <h2>8</h2>
+                <h2><?php echo $totalStaffTasks; ?></h2>
                 <small>Assigned tasks</small>
             </div>
         </section>
@@ -247,51 +247,41 @@
 
             <div>
                 <table>
-                    <tr>
-                        <th>Task ID</th>
-                        <th>Task Name</th>
-                        <th>Assigned Staff</th>
-                        <th>Due Day</th>
-                        <th>Task Status</th>
-                        <th>Actions</th>
-                    </tr>
+    <tr>
+        <th>Task ID</th>
+        <th>Task Name</th>
+        <th>Assigned Staff</th>
+        <th>Due Day</th>
+        <th>Task Status</th>
+    </tr>
 
-                    <tr>
-                        <td>1</td>
-                        <td>Clean Common Room</td>
-                        <td>Abdul Karim</td>
-                        <td>Sunday</td>
-                        <td><span class="status active">Completed</span></td>
-                        <td>
-                            <button>Edit</button>
-                            <button>Remove</button>
-                        </td>
-                    </tr>
+    <?php if (mysqli_num_rows($staffTasks) > 0) { ?>
 
-                    <tr>
-                        <td>2</td>
-                        <td>Collect Laundry</td>
-                        <td>Hasina Begum</td>
-                        <td>Monday</td>
-                        <td><span class="status inactive">Pending</span></td>
-                        <td>
-                            <button>Edit</button>
-                            <button>Remove</button>
-                        </td>
-                    </tr>
+        <?php while ($row = mysqli_fetch_assoc($staffTasks)) { ?>
 
-                    <tr>
-                        <td>3</td>
-                        <td>Check Dining Area</td>
-                        <td>Faysal Ahmed</td>
-                        <td>Tuesday</td>
-                        <td><span class="status inactive">Pending</span></td>
-                        <td>
-                            <button>Edit</button>
-                            <button>Remove</button>
-                        </td>
-                    </tr>
-                </table>
+            <tr>
+                <td><?php echo $row['id']; ?></td>
+                <td><?php echo htmlspecialchars($row['task_name']); ?></td>
+                <td><?php echo htmlspecialchars($row['assigned_staff']); ?></td>
+                <td><?php echo htmlspecialchars($row['due_day']); ?></td>
+                <td>
+                    <span class="status <?php echo strtolower($row['task_status']); ?>">
+                        <?php echo htmlspecialchars($row['task_status']); ?>
+                    </span>
+                </td>
+            </tr>
+
+        <?php } ?>
+
+    <?php } else { ?>
+
+        <tr>
+            <td colspan="5">No staff tasks assigned yet.</td>
+        </tr>
+
+    <?php } ?>
+
+</table>
             </div>
         </section>
 

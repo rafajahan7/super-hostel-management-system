@@ -8,4 +8,6 @@ $totalCleaningTasks = getTotalCleaningTasks();
 $laundryServices = getLaundryServices();
 $laundryStatus = getLaundryStatus();
 $mealMenus = getMealMenus();
+$staffTasks = getStaffTasks();
+$totalStaffTasks = getTotalStaffTasks();
 ?>

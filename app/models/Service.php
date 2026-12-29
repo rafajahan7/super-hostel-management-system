@@ -56,6 +56,26 @@ function getMealMenus()
 
     return $result;
 }
+// Get all staff tasks
+function getStaffTasks()
+{
+    global $conn;
+
+    $sql = "SELECT * FROM staff_tasks";
+    $result = mysqli_query($conn, $sql);
+
+    return $result;
+}
+
+function getTotalStaffTasks()
+{
+    global $conn;
+
+    $sql = "SELECT * FROM staff_tasks";
+    $result = mysqli_query($conn, $sql);
+
+    return mysqli_num_rows($result);
+}
 
 ?>
 
