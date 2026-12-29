@@ -67,7 +67,7 @@
 
             <div class="card1">
                 <p>Laundry Service</p>
-                <h2>Available</h2>
+                <h2><?php echo $laundryStatus; ?></h2>
                 <small>Current service status</small>
             </div>
 
@@ -202,100 +202,36 @@
             </div>
 
             <div>
-                <table>
-                    <tr>
-                        <th>Menu ID</th>
-                        <th>Day</th>
-                        <th>Breakfast</th>
-                        <th>Lunch</th>
-                        <th>Dinner</th>
-                        <th>Actions</th>
-                    </tr>
+              <table>
+    <tr>
+        <th>Day</th>
+        <th>Breakfast</th>
+        <th>Lunch</th>
+        <th>Dinner</th>
+    </tr>
 
-                    <tr>
-                        <td>1</td>
-                        <td>Sunday</td>
-                        <td>Bread and Egg</td>
-                        <td>Rice, Dal and Chicken</td>
-                        <td>Rice, Fish and Vegetables</td>
-                        <td>
-                            <button>Edit</button>
-                            <button>Remove</button>
-                        </td>
-                    </tr>
+    <?php if (mysqli_num_rows($mealMenus) > 0) { ?>
 
-                    <tr>
-                        <td>2</td>
-                        <td>Monday</td>
-                        <td>Paratha and Egg</td>
-                        <td>Rice, Vorta and Fish</td>
-                        <td>Rice, Chicken and Dal</td>
-                        <td>
-                            <button>Edit</button>
-                            <button>Remove</button>
-                        </td>
-                    </tr>
+        <?php while ($row = mysqli_fetch_assoc($mealMenus)) { ?>
 
-                    <tr>
-                        <td>3</td>
-                        <td>Tuesday</td>
-                        <td>Bread and Banana</td>
-                        <td>Rice, Vegetables and Mutton</td>
-                        <td>Rice, Dal and Egg Curry</td>
-                        <td>
-                            <button>Edit</button>
-                            <button>Remove</button>
-                        </td>
-                    </tr>
+            <tr>
+                <td><?php echo htmlspecialchars($row['day']); ?></td>
+                <td><?php echo htmlspecialchars($row['breakfast']); ?></td>
+                <td><?php echo htmlspecialchars($row['lunch']); ?></td>
+                <td><?php echo htmlspecialchars($row['dinner']); ?></td>
+            </tr>
 
-                    <tr>
-                        <td>4</td>
-                        <td>Wednesday</td>
-                        <td>Paratha and Vegetables</td>
-                        <td>Rice, Vorta and Fish</td>
-                        <td>Rice, Vegetables and Egg Curry</td>
-                        <td>
-                            <button>Edit</button>
-                            <button>Remove</button>
-                        </td>
-                    </tr>
+        <?php } ?>
 
-                    <tr>
-                        <td>5</td>
-                        <td>Thursday</td>
-                        <td>Bread and Egg</td>
-                        <td>Rice, Vegetables and Fish</td>
-                        <td>Rice, Chicken and Vorta</td>
-                        <td>
-                            <button>Edit</button>
-                            <button>Remove</button>
-                        </td>
-                    </tr>
+    <?php } else { ?>
 
-                    <tr>
-                        <td>6</td>
-                        <td>Friday</td>
-                        <td>Khichuri</td>
-                        <td>Chicken Biriyani</td>
-                        <td>Rice, Vegetables and Fish</td>
-                        <td>
-                            <button>Edit</button>
-                            <button>Remove</button>
-                        </td>
-                    </tr>
+        <tr>
+            <td colspan="4">No meal menus available.</td>
+        </tr>
 
-                    <tr>
-                        <td>7</td>
-                        <td>Saturday</td>
-                        <td>Paratha and Egg</td>
-                        <td>Rice, Dal and Mutton</td>
-                        <td>Khichuri</td>
-                        <td>
-                            <button>Edit</button>
-                            <button>Remove</button>
-                        </td>
-                    </tr>
-                </table>
+    <?php } ?>
+
+</table>
             </div>
         </section>
 
