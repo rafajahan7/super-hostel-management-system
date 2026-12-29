@@ -39,6 +39,37 @@ function getAllStaff()
 
     return $result;
 }
+function addUser($fullName, $email, $password, $phone, $gender, $dob, $address, $role)
+{
+    global $conn;
+
+    $hashedPassword = password_hash($password, PASSWORD_DEFAULT);
+
+    $sql = "INSERT INTO users
+            (full_name, email, password, phone, gender, dob, address, role)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
+
+    $stmt = mysqli_prepare($conn, $sql);
+
+    mysqli_stmt_bind_param(
+        $stmt,
+        "ssssssss",
+        $fullName,
+        $email,
+        $hashedPassword,
+        $phone,
+        $gender,
+        $dob,
+        $address,
+        $role
+    );
+
+    try {
+    return mysqli_stmt_execute($stmt);
+} catch (mysqli_sql_exception $e) {
+    return false;
+}
+}
 
 
 ?>

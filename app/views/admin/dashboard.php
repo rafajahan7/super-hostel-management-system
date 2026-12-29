@@ -24,6 +24,7 @@
     </nav>
 
     <div class="main">
+
         <div class="topbar">
             <div>
                 <h2>Administrator Dashboard</h2>
@@ -55,91 +56,142 @@
                  class="image">
         </section>
 
+        <!-- Dashboard Summary Cards -->
         <section class="cards">
-            
-<div class="card1">
-    <p>Total Users</p>
-    <h2><?php echo $totalUsers; ?></h2>
-    <small>Registered hostel users</small>
-</div>
 
+            <div class="card1">
+                <p>Total Users</p>
+                <h2><?php echo $totalUsers; ?></h2>
+                <small>Registered hostel users</small>
+            </div>
 
-            
-<div class="card1">
-    <p>Total Staff</p>
-    <h2><?php echo $totalStaff; ?></h2>
-    <small>Registered staff members</small>
-</div>
+            <div class="card1">
+                <p>Total Staff</p>
+                <h2><?php echo $totalStaff; ?></h2>
+                <small>Registered staff members</small>
+            </div>
 
+            <div class="card1">
+                <p>Active Accounts</p>
+                <h2><?php echo $totalActiveUsers; ?></h2>
+                <small>Currently active accounts</small>
+            </div>
 
-            
-<div class="card1">
-    <p>Active Accounts</p>
-    <h2><?php echo $totalActiveUsers; ?></h2>
-    <small>Currently active accounts</small>
-</div>
+        </section>
 
-</section>
-        
-<section class="management" id="users">
-    <div class="heading">
-        <div>
-            <h2>User Account Management</h2>
-            <p>View and manage registered user information.</p>
-        </div>
+        <!-- User Account Management -->
+        <section class="management" id="users">
 
-        <a href="registration.html" class="add">Add User</a>
-    </div>
+            <div class="heading">
+                <div>
+                    <h2>User Account Management</h2>
+                    <p>View and manage registered user information.</p>
+                </div>
 
-    <div class="table-container">
-        <table>
-            <tr>
-    <th>User ID</th>
-    <th>User Name</th>
-    <th>Email</th>
-    <th>User Type</th>
-    <th>Account Status</th>
-</tr>
+                
+            </div>
 
-            <?php if (mysqli_num_rows($users) > 0) { ?>
+            <div class="table-container">
 
-                <?php while ($row = mysqli_fetch_assoc($users)) { ?>
-
+                <table>
                     <tr>
-                        <td>
-    <span class="status <?php echo strtolower($row['account_status']); ?>">
-        <?php echo htmlspecialchars($row['account_status']); ?>
-    </span>
-</td>
-
-                        <td>
-                            <?php echo htmlspecialchars($row['full_name']); ?>
-                        </td>
-
-                        <td>
-                            <?php echo htmlspecialchars($row['email']); ?>
-                        </td>
-
-                        <td>
-                            <?php echo htmlspecialchars($row['role']); ?>
-                        </td>
+                        <th>User ID</th>
+                        <th>User Name</th>
+                        <th>Email</th>
+                        <th>User Type</th>
+                        <th>Account Status</th>
                     </tr>
 
-                <?php } ?>
+                    <?php if (mysqli_num_rows($users) > 0) { ?>
 
-            <?php } else { ?>
+                        <?php while ($row = mysqli_fetch_assoc($users)) { ?>
 
-                <tr>
-                    <td colspan="5">No users registered yet.</td>
-                </tr>
+                            <tr>
+                                <td><?php echo $row['id']; ?></td>
 
+                                <td>
+                                    <?php echo htmlspecialchars($row['full_name']); ?>
+                                </td>
+
+                                <td>
+                                    <?php echo htmlspecialchars($row['email']); ?>
+                                </td>
+
+                                <td>
+                                    <?php echo htmlspecialchars($row['role']); ?>
+                                </td>
+
+                                <td>
+                                    <span class="status <?php echo strtolower($row['account_status']); ?>">
+                                        <?php echo htmlspecialchars($row['account_status']); ?>
+                                    </span>
+                                </td>
+                            </tr>
+
+                        <?php } ?>
+
+                    <?php } else { ?>
+
+                        <tr>
+                            <td colspan="5">No users registered yet.</td>
+                        </tr>
+
+                    <?php } ?>
+
+                </table>
+
+            </div>
+
+            <!-- Add New User Form -->
+            <h2 id="add-user-form">Add New User</h2>
+
+            <?php if (!empty($message)) { ?>
+                <p><?php echo htmlspecialchars($message); ?></p>
             <?php } ?>
 
-        </table>
-    </div>
-</section>
+            <form method="POST" action="/Super_Hostel/index.php?page=admin">
 
+                <input type="text" name="full_name"
+                       placeholder="Full Name" required>
 
+                <input type="email" name="email"
+                       placeholder="Email" required>
+
+                <input type="password" name="password"
+                       placeholder="Password" required>
+
+                <input type="text" name="phone"
+                       placeholder="Phone Number" required>
+
+                <select name="gender" required>
+                    <option value="">Select Gender</option>
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                    <option value="Other">Other</option>
+                </select>
+
+                <input type="date" name="dob" required>
+
+                <textarea name="address"
+                          placeholder="Address" required></textarea>
+
+                <select name="role" required>
+                    <option value="">Select Role</option>
+                    <option value="Student">Student</option>
+                    <option value="Staff">Staff</option>
+                    <option value="Accountant">Accountant</option>
+                    <option value="Admin">Admin</option>
+                </select>
+
+               <button type="submit" name="add_user">
+    Add User
+</button>
+
+            </form>
+
+        </section>
+
+        <!-- Staff Account Management -->
         <section class="management" id="staff">
 
             <div class="heading">
@@ -147,58 +199,61 @@
                     <h2>Staff Account Management</h2>
                     <p>View staff members and their assigned roles.</p>
                 </div>
-                <a href="#staff" class="add">Add Staff</a>
+
+      
             </div>
 
             <div>
-                
-<table>
-    <tr>
-        <th>Staff ID</th>
-        <th>Staff Name</th>
-        <th>Assigned Role</th>
-        <th>Account Status</th>
-    </tr>
 
-    <?php if (mysqli_num_rows($staff) > 0) { ?>
+                <table>
+                    <tr>
+                        <th>Staff ID</th>
+                        <th>Staff Name</th>
+                        <th>Assigned Role</th>
+                        <th>Account Status</th>
+                    </tr>
 
-        <?php while ($row = mysqli_fetch_assoc($staff)) { ?>
+                    <?php if (mysqli_num_rows($staff) > 0) { ?>
 
-            <tr>
-                <td><?php echo $row['id']; ?></td>
+                        <?php while ($row = mysqli_fetch_assoc($staff)) { ?>
 
-                <td>
-                    <?php echo htmlspecialchars($row['full_name']); ?>
-                </td>
+                            <tr>
+                                <td><?php echo $row['id']; ?></td>
 
-                <td>
-                    <?php echo htmlspecialchars($row['role']); ?>
-                </td>
+                                <td>
+                                    <?php echo htmlspecialchars($row['full_name']); ?>
+                                </td>
 
-                <td>
-                   <span class="status <?php echo strtolower($row['account_status']); ?>">
-    <?php echo htmlspecialchars($row['account_status']); ?>
-</span>
-                </td>
-            </tr>
+                                <td>
+                                    <?php echo htmlspecialchars($row['role']); ?>
+                                </td>
 
-        <?php } ?>
+                                <td>
+                                    <span class="status <?php echo strtolower($row['account_status']); ?>">
+                                        <?php echo htmlspecialchars($row['account_status']); ?>
+                                    </span>
+                                </td>
+                            </tr>
 
-    <?php } else { ?>
+                        <?php } ?>
 
-        <tr>
-            <td colspan="4">No staff members registered yet.</td>
-        </tr>
+                    <?php } else { ?>
 
-    <?php } ?>
+                        <tr>
+                            <td colspan="4">No staff members registered yet.</td>
+                        </tr>
 
-</table>
+                    <?php } ?>
+
+                </table>
 
             </div>
 
         </section>
 
+        <!-- Hostel Administration -->
         <section class="management">
+
             <div class="heading">
                 <div>
                     <h2>Hostel Administration</h2>
@@ -210,8 +265,12 @@
 
                 <div class="quickCard">
                     <h3>Service Management</h3>
-                    <p> Manage hostel services such as room cleaning,
-                        food and laundry.</p>
+
+                    <p>
+                        Manage hostel services such as room cleaning,
+                        food and laundry.
+                    </p>
+
                     <a href="/Super_Hostel/index.php?page=service"
                        class="viewButton">
                         Manage Services
@@ -220,8 +279,12 @@
 
                 <div class="quickCard">
                     <h3>Complaints and Reports</h3>
-                    <p>Review complaints and monitor hostel 
-                        service issues.</p>
+
+                    <p>
+                        Review complaints and monitor hostel
+                        service issues.
+                    </p>
+
                     <a href="/Super_Hostel/index.php?page=complaints"
                        class="viewButton">
                         View Complaints
@@ -232,13 +295,17 @@
 
         </section>
 
+        <!-- About Hostel -->
         <section class="about" id="about">
             <h2>About Super Hostel</h2>
-            <p>The Super Hostel Management System is designed
+
+            <p>
+                The Super Hostel Management System is designed
                 to organize user accounts, staff information,
                 hostel services and complaints in one place.
                 It helps the hostel administrator manage daily
-                operations more efficiently.</p>
+                operations more efficiently.
+            </p>
         </section>
 
         <footer>
