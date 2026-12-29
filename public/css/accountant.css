@@ -1,0 +1,407 @@
+/* accountant.css - styles for the Hostel Accountant pages */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f4f7fb;
+    color: #26364a;
+}
+
+
+/* Sidebar */
+
+.sidebar {
+    width: 204px;
+    height: 100vh;
+    background-color: #173653;
+    color: white;
+    padding: 25px 18px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    overflow-y: auto;
+}
+
+.sidebar h2 {
+    font-size: 21px;
+}
+
+.sidebar p {
+    color: #b8cbd9;
+    font-size: 12px;
+    margin-bottom: 30px;
+}
+
+.sidebar a {
+    display: block;
+    color: #e4edf5;
+    text-decoration: none;
+    padding: 14px 12px;
+    margin-bottom: 8px;
+    border-radius: 7px;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+    background-color: #2d5b80;
+}
+
+
+/* Main content */
+
+.main {
+    margin-left: 204px;
+    padding: 25px;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    background-color: white;
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 25px;
+}
+
+.topbar h2 {
+    margin-top: 0;
+    color: #173653;
+}
+
+.topbar p {
+    margin-bottom: 0;
+    color: #666;
+}
+
+.topbar h4 {
+    margin-bottom: 5px;
+    color: #245b83;
+}
+
+
+/* Welcome section (dashboard) */
+
+.welcome {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+    background-color: white;
+    padding: 25px;
+    border-radius: 8px;
+    margin-bottom: 25px;
+}
+
+.welcome h1 {
+    color: #173653;
+}
+
+.welcome p {
+    line-height: 1.7;
+}
+
+.image {
+    width: 40%;
+    max-width: 350px;
+    height: 220px;
+    border-radius: 8px;
+}
+
+
+/* Buttons */
+
+.viewButton {
+    display: inline-block;
+    background-color: #245b83;
+    color: white;
+    text-decoration: none;
+    padding: 10px 14px;
+    border: none;
+    border-radius: 5px;
+    margin: 5px 3px 5px 0;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.viewButton:hover {
+    background-color: #173653;
+}
+
+.submit-button,
+.reset-button {
+    padding: 12px 22px;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    cursor: pointer;
+    margin-right: 8px;
+}
+
+.submit-button {
+    background-color: #245b83;
+    color: white;
+}
+
+.submit-button:hover {
+    background-color: #173653;
+}
+
+.reset-button {
+    background-color: #e4edf5;
+    color: #173653;
+}
+
+.reset-button:hover {
+    background-color: #d5dfe8;
+}
+
+
+/* Cards */
+
+.cards {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.card1 {
+    background-color: white;
+    padding: 20px;
+    flex: 1;
+    min-width: 140px;
+    border-radius: 8px;
+}
+
+.card1 p {
+    color: #666;
+    margin-top: 0;
+}
+
+.card1 h2 {
+    color: #173653;
+    font-size: 28px;
+    margin: 10px 0;
+}
+
+.card1 small {
+    color: #777;
+}
+
+
+/* Sections and tables */
+
+.management {
+    background-color: white;
+    padding: 22px;
+    border-radius: 8px;
+    margin-bottom: 25px;
+}
+
+.heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.heading h2 {
+    color: #173653;
+    margin-top: 0;
+}
+
+.heading p {
+    color: #666;
+    margin-bottom: 0;
+}
+
+.table-container {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 500px;
+}
+
+th {
+    background-color: #173653;
+    color: white;
+    text-align: left;
+}
+
+th,
+td {
+    padding: 13px 10px;
+    border-bottom: 1px solid #ddd;
+    font-size: 13px;
+}
+
+tr:hover {
+    background-color: #f4f7fb;
+}
+
+tfoot td {
+    font-weight: bold;
+    background-color: #f4f7fb;
+}
+
+
+/* Form */
+
+.form-group {
+    margin-bottom: 16px;
+}
+
+label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #d5dfe8;
+    border-radius: 6px;
+    font-family: Arial, sans-serif;
+}
+
+input:focus,
+select:focus {
+    outline: none;
+    border-color: #245b83;
+}
+
+
+/* Messages written by JavaScript */
+
+.message {
+    margin: 14px 0 0;
+    font-size: 14px;
+}
+
+.error {
+    color: #a32929;
+}
+
+.success {
+    color: #23733c;
+}
+
+.result-box {
+    margin-top: 20px;
+}
+
+.result-box h3 {
+    color: #173653;
+}
+
+
+/* Meal counting table (service charges) */
+
+.meal-table {
+    max-height: 320px;
+    overflow-y: auto;
+    border: 1px solid #d5dfe8;
+    border-radius: 6px;
+    margin-bottom: 10px;
+}
+
+.meal-table table {
+    min-width: 0;
+}
+
+.meal-table th {
+    position: sticky;
+    top: 0;
+}
+
+.meal-table input {
+    width: 18px;
+    height: 18px;
+    padding: 0;
+}
+
+input[readonly] {
+    background-color: #f4f7fb;
+}
+
+
+/* Quick links (dashboard) */
+
+.quickLinks {
+    display: flex;
+    gap: 20px;
+}
+
+.quickCard {
+    flex: 1;
+    min-width: 200px;
+    background-color: #f4f7fb;
+    padding: 20px;
+    border-radius: 8px;
+}
+
+.quickCard h3 {
+    color: #173653;
+}
+
+.quickCard p {
+    color: #666;
+    line-height: 1.6;
+}
+
+
+footer {
+    text-align: center;
+    background-color: #173653;
+    color: white;
+    padding: 18px;
+    border-radius: 8px;
+    font-size: 13px;
+}
+
+
+@media (max-width: 600px) {
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+    }
+
+    .sidebar p {
+        margin-bottom: 10px;
+    }
+
+    .main {
+        margin-left: 0;
+        padding: 12px;
+    }
+
+    .topbar,
+    .heading,
+    .welcome {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .cards,
+    .quickLinks {
+        flex-direction: column;
+    }
+
+    .management {
+        padding: 15px;
+    }
+}
