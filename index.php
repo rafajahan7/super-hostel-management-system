@@ -15,6 +15,7 @@ else if ($page == 'service') {
     require_once "app/views/admin/service.php";
 }
 else if ($page == 'complaints') {
+    require_once "app/controllers/AdminComplaintController.php";
     require_once "app/views/admin/complaints.php";
 }
 else if ($page == 'profile') {
