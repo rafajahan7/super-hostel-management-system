@@ -10,6 +10,18 @@ else if ($page == 'admin') {
     require_once "app/controllers/UserController.php";
     require_once "app/views/admin/dashboard.php";
 }
+else if ($page == 'booking') {
+    require_once "app/controllers/BookingController.php";
+    require_once "app/views/user/booking.php";
+}
+else if ($page == 'meals') {
+    require_once "app/controllers/MealController.php";
+    require_once "app/views/user/meals.php";
+}
+else if ($page == 'user-complaints') {
+    require_once "app/controllers/UserComplaintController.php";
+    require_once "app/views/user/usercomplaint.php";
+}
 else if ($page == 'service') {
     require_once "app/controllers/ServiceController.php";
     require_once "app/views/admin/service.php";

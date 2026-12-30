@@ -7,7 +7,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Super Hostel Management System</title>
 
-    <link rel="stylesheet" href="/Super_Hostel/public/css/home.css">
+    <link rel="stylesheet" href="/super-hostel-management-system/public/css/home.css">
 </head>
 
 <body>
@@ -38,7 +38,7 @@
             <a href="#services" class="button">Explore Services</a>
         </div>
 
-        <img src="/Super_Hostel/public/images/hostel.jpg" alt="Hostel">
+        <img src="/super-hostel-management-system/public/images/hostel.jpg" alt="Hostel">
     </section>
 
     <section class="services" id="services">
