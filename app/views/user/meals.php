@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Hostel Meal Menu</title>
-    <link rel="stylesheet" href="css/user-meals.css">
+    <link rel="stylesheet" href="public/css/meals.css">
 </head>
 <body>
     <div class="sidebar">

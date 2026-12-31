@@ -9,6 +9,9 @@ if ($page == 'home') {
 else if ($page == 'login') {
     require_once "app/views/auth/login.php";
 }
+else if ($page == 'register') {
+    require_once "app/views/auth/register.php";
+}
 else if ($page == 'logout') {
     require_once "app/views/auth/logout.php";
 }
