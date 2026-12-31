@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Service Schedule and Assignment Management</title>
-    <link rel="stylesheet" href="/Super_Hostel/public/css/service.css">
+    <link rel="stylesheet" href="public/css/service.css">
 </head>
 <body>
 
@@ -13,14 +13,15 @@
         <h2>Super Hostel</h2>
         <p>ADMIN PANEL</p>
 
-        <a href="/Super_Hostel/index.php?page=admin">Dashboard</a>
-        <a href="/Super_Hostel/index.php?page=admin#users">Students</a>
-        <a href="/Super_Hostel/index.php?page=admin#staff">Staff Members</a>
-        <a href="/Super_Hostel/index.php?page=service">Service Management</a>
-        <a href="/Super_Hostel/index.php?page=complaints">Complaints and Reports</a>
-        <a href="/Super_Hostel/index.php?page=admin#about">About Hostel</a>
-        <a href="/Super_Hostel/index.php?page=profile">My Profile</a>
-        <a href="/Super_Hostel/index.php">Visit Homepage</a>
+        <a href="index.php?page=admin">Dashboard</a>
+        <a href="index.php?page=admin#users">Students</a>
+        <a href="index.php?page=admin#staff">Staff Members</a>
+        <a href="index.php?page=service">Service Management</a>
+        <a href="index.php?page=complaints">Complaints and Reports</a>
+        <a href="index.php?page=admin#about">About Hostel</a>
+        <a href="index.php?page=profile">My Profile</a>
+        <a href="index.php">Visit Homepage</a>
+        <a href="index.php?page=logout">Log out</a>
     </nav>
 
     <div class="main">
@@ -53,7 +54,7 @@
                 </a>
             </div>
 
-            <img src="/Super_Hostel/public/images/hostel.jpg"
+            <img src="public/images/hostel.jpg"
                  alt="Hostel" class="image">
         </section>
 
@@ -92,7 +93,7 @@
                 <summary class="add">Add Service Information</summary>
 
                 <form method="POST"
-                      action="/Super_Hostel/index.php?page=service">
+                      action="index.php?page=service">
 
                     <label>Select Information Type</label>
 
@@ -154,12 +155,20 @@
 
                         <input type="text" name="task_name"
                                placeholder="Task Name">
+                               <select name="task_staff">
 
-                        <input type="text" name="task_staff"
-                               placeholder="Assigned Staff">
+                                 <option value="">Select Staff</option>
+                                  <?php $staffList = getAllStaff(); while ($st = mysqli_fetch_assoc($staffList)) { ?>
+                                 <option><?php echo htmlspecialchars($st['full_name']); ?></option>
+                                <?php }
+                                 ?>
+                                </select>
+
+                        
 
                         <input type="text" name="due_day"
                                placeholder="Due Day">
+                               
 
                         <select name="task_status">
                             <option value="Pending">Pending</option>

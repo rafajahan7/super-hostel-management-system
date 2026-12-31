@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Complaint Monitoring and Reports</title>
-    <link rel="stylesheet" href="/Super_Hostel/public/css/complaints.css">
+    <link rel="stylesheet" href="public/css/complaints.css">
 </head>
 <body>
 
@@ -14,14 +14,15 @@
     <h2>Super Hostel</h2>
     <p>ADMIN PANEL</p>
 
-    <a href="/Super_Hostel/index.php?page=admin">Dashboard</a>
-        <a href="/Super_Hostel/index.php?page=admin#users">Users</a>
-        <a href="/Super_Hostel/index.php?page=admin#staff">Staff Members</a>
-        <a href="/Super_Hostel/index.php?page=service">Service Management</a>
-        <a href="/Super_Hostel/index.php?page=complaints">Complaints and Reports</a>
-        <a href="/Super_Hostel/index.php?page=admin#about">About Hostel</a>
-        <a href="/Super_Hostel/index.php?page=profile">My Profile</a>
-        <a href="/Super_Hostel/index.php">Visit Homepage</a>
+    <a href="index.php?page=admin">Dashboard</a>
+        <a href="index.php?page=admin#users">Users</a>
+        <a href="index.php?page=admin#staff">Staff Members</a>
+        <a href="index.php?page=service">Service Management</a>
+        <a href="index.php?page=complaints">Complaints and Reports</a>
+        <a href="index.php?page=admin#about">About Hostel</a>
+        <a href="index.php?page=profile">My Profile</a>
+        <a href="index.php">Visit Homepage</a>
+        <a href="index.php?page=logout">Log out</a>
 </nav>
 
 
@@ -53,7 +54,7 @@
                 </a>
             </div>
 
-           <img src="/Super_Hostel/public/images/hostel.jpg" alt="Hostel" class="image">
+           <img src="public/images/hostel.jpg" alt="Hostel" class="image">
         </section>
 
         <section class="cards">
@@ -167,7 +168,7 @@
 
                 <td>Not Set</td>
 
-                <td>Not Assigned</td>
+                <td><?php echo htmlspecialchars($row['assigned_staff'] ?? 'Not Assigned'); ?></td>
 
                 <td>
                     <span class="status <?php echo ($row['complaint_status'] == 'Resolved') ? 'active' : 'inactive'; ?>">
