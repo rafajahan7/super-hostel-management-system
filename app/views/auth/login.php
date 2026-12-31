@@ -29,6 +29,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
         if ($role == "Staff") header("Location: index.php?page=staff");
         else if ($role == "Admin") header("Location: index.php?page=admin");
+        else if ($role == "Accountant") header("Location: index.php?page=accountant");
         else header("Location: index.php?page=profile");
         exit;
     }

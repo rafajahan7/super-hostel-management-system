@@ -1,5 +1,5 @@
 <?php
-define("SESSION_TIMEOUT", 60); // session lifetime in seconds (1 minute)
+define("SESSION_TIMEOUT", 1800); // session lifetime in seconds (1 minute)
 
 function requireRole($role, $isAjax = false)
 {
@@ -17,6 +17,7 @@ function requireRole($role, $isAjax = false)
     }
 
     if ($isAjax) {
+        http_response_code(401);
         header("Content-Type: application/json");
         echo json_encode(array("success" => false, "message" => "Please log in again."));
     } else {

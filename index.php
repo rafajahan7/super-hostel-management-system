@@ -50,6 +50,13 @@ else if ($page == 'profile') {
     requireRole('');
     require_once "app/views/profile/profile.php";
 }
+else if (in_array($page, array('accountant', 'accountant-fees', 'accountant-services', 'accountant-report'))) {
+    require_once "app/controllers/auth.php";
+    requireRole('Accountant', isset($_POST['ajax']));
+    require_once "app/controllers/AccountantController.php";
+    $views = array('accountant' => 'dashboard', 'accountant-fees' => 'fees', 'accountant-services' => 'services', 'accountant-report' => 'report');
+    require_once "app/views/accountant/" . $views[$page] . ".php";
+}
 else if ($page == 'staff' || $page == 'staff_status' || $page == 'staff_complaints' || $page == 'staff_update') {
     require_once "app/controllers/StaffController.php";
 }
