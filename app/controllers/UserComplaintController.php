@@ -1,100 +1,31 @@
 <?php
-
-require_once __DIR__ . "/../models/UserComplaint.php";
-
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
+require_once __DIR__ . "/auth.php";
+requireRole("", isset($_GET["ajax"]));
 
-$message = "";
-$messageType = "";
+require_once __DIR__ . "/../models/UserComplaint.php";
+$userId = $_SESSION["user_id"];
+$userName = $_SESSION["name"];
 
-$currentUser = trim($_SESSION["user_name"] ?? "");
-
-if (isset($_POST["user_name"])) {
-    $currentUser = trim($_POST["user_name"]);
-}
-
-if (
-    $_SERVER["REQUEST_METHOD"] === "POST" &&
-    isset($_GET["ajax"]) &&
-    $_GET["ajax"] === "1"
-) {
-    header("Content-Type: application/json; charset=utf-8");
-
-    $userName = trim($_POST["user_name"] ?? "");
+if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_GET["ajax"])) {
     $title = trim($_POST["complaint_title"] ?? "");
     $description = trim($_POST["complaint_description"] ?? "");
+    header("Content-Type: application/json");
 
-    if ($userName === "" || $title === "" || $description === "") {
-        http_response_code(400);
-
+    if ($title === "" || $description === "") {
+        echo json_encode(["success" => false, "message" => "Please fill in all fields."]);
+    } elseif (createUserComplaint($userId, $userName, $title, $description)) {
         echo json_encode([
-            "success" => false,
-            "message" => "Please fill in all fields."
+            "success" => true,
+            "message" => "Your complaint has been submitted successfully.",
+            "data" => getUserComplaints($userId)
         ]);
-
-        exit;
+    } else {
+        echo json_encode(["success" => false, "message" => "Could not submit complaint."]);
     }
-
-    $saved = createUserComplaint(
-        $userName,
-        $title,
-        $description
-    );
-
-    if (!$saved) {
-        http_response_code(500);
-
-        echo json_encode([
-            "success" => false,
-            "message" => "Could not submit complaint. Please try again."
-        ]);
-
-        exit;
-    }
-
-    $userComplaints = getUserComplaints($userName);
-
-    echo json_encode([
-        "success" => true,
-        "message" => "Your complaint has been submitted successfully.",
-        "data" => $userComplaints
-    ]);
-
     exit;
 }
 
-if ($_SERVER["REQUEST_METHOD"] === "POST") {
-    $userName = trim($_POST["user_name"] ?? "");
-    $title = trim($_POST["complaint_title"] ?? "");
-    $description = trim($_POST["complaint_description"] ?? "");
-
-    if ($userName === "" || $title === "" || $description === "") {
-        $message = "Please fill in all fields.";
-        $messageType = "error";
-    } else {
-        $saved = createUserComplaint(
-            $userName,
-            $title,
-            $description
-        );
-
-        if ($saved) {
-            $message = "Your complaint has been submitted successfully.";
-            $messageType = "success";
-        } else {
-            $message = "Could not submit complaint. Please try again.";
-            $messageType = "error";
-        }
-    }
-}
-
-$userComplaints = [];
-
-if ($currentUser !== "") {
-    $userComplaints = getUserComplaints($currentUser);
-}
-
-$defaultUser = $currentUser;
-?>
+$userComplaints = getUserComplaints($userId);

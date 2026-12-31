@@ -1,67 +1,25 @@
 <?php
 require_once __DIR__ . "/../../config/db.php";
 
-function createBooking($userName, $roomNumber, $serviceType, $serviceDate, $serviceTime, $additionalInfo)
+function createBooking($userId, $userName, $room, $type, $date, $time, $info)
 {
     global $conn;
-
-    $sql = "INSERT INTO service_bookings
-            (user_name, room_number, service_type, service_date, service_time, additional_info)
-            VALUES (?, ?, ?, ?, ?, ?)";
-
-    $stmt = mysqli_prepare($conn, $sql);
-
-    if (!$stmt) {
-        return false;
-    }
-
-    mysqli_stmt_bind_param(
-        $stmt,
-        "ssssss",
-        $userName,
-        $roomNumber,
-        $serviceType,
-        $serviceDate,
-        $serviceTime,
-        $additionalInfo
-    );
-
-    $result = mysqli_stmt_execute($stmt);
-
-    mysqli_stmt_close($stmt);
-
-    return $result;
+    $stmt = $conn->prepare("INSERT INTO service_bookings (user_id, user_name, room_number, service_type, service_date, service_time, additional_info) VALUES (?, ?, ?, ?, ?, ?, ?)");
+    $stmt->bind_param("issssss", $userId, $userName, $room, $type, $date, $time, $info);
+    return $stmt->execute();
 }
 
-function getAllBookings()
+function getUserBookings($userId)
 {
     global $conn;
-
-    $sql = "SELECT * FROM service_bookings ORDER BY id DESC";
-    $result = mysqli_query($conn, $sql);
+    $stmt = $conn->prepare("SELECT * FROM service_bookings WHERE user_id = ? ORDER BY id DESC");
+    $stmt->bind_param("i", $userId);
+    $stmt->execute();
+    $result = $stmt->get_result();
 
     $bookings = [];
-
-    if ($result) {
-        while ($row = mysqli_fetch_assoc($result)) {
-            $bookings[] = $row;
-        }
+    while ($row = $result->fetch_assoc()) {
+        $bookings[] = $row;
     }
-
     return $bookings;
-}
-
-function getBookingCount()
-{
-    global $conn;
-
-    $sql = "SELECT COUNT(*) AS total FROM service_bookings";
-    $result = mysqli_query($conn, $sql);
-
-    if ($result) {
-        $row = mysqli_fetch_assoc($result);
-        return (int) $row["total"];
-    }
-
-    return 0;
 }

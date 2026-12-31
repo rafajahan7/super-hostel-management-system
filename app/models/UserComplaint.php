@@ -1,62 +1,25 @@
-
 <?php
-
 require_once __DIR__ . "/../../config/db.php";
 
-function createUserComplaint($userName, $title, $description)
+function createUserComplaint($userId, $userName, $title, $description)
 {
     global $conn;
-
-    $sql = "INSERT INTO complaints
-            (user_name, complaint_title, complaint_description, complaint_date, complaint_status)
-            VALUES (?, ?, ?, CURDATE(), 'Pending')";
-
-    $stmt = mysqli_prepare($conn, $sql);
-
-    if (!$stmt) {
-        return false;
-    }
-
-    mysqli_stmt_bind_param(
-        $stmt,
-        "sss",
-        $userName,
-        $title,
-        $description
-    );
-
-    $result = mysqli_stmt_execute($stmt);
-    mysqli_stmt_close($stmt);
-
-    return $result;
+    $stmt = $conn->prepare("INSERT INTO complaints (user_id, user_name, complaint_title, complaint_description, complaint_date, complaint_status) VALUES (?, ?, ?, ?, CURDATE(), 'Pending')");
+    $stmt->bind_param("isss", $userId, $userName, $title, $description);
+    return $stmt->execute();
 }
 
-function getUserComplaints($userName)
+function getUserComplaints($userId)
 {
     global $conn;
+    $stmt = $conn->prepare("SELECT * FROM complaints WHERE user_id = ? ORDER BY id DESC");
+    $stmt->bind_param("i", $userId);
+    $stmt->execute();
+    $result = $stmt->get_result();
 
-    $sql = "SELECT * FROM complaints
-            WHERE user_name = ?
-            ORDER BY complaint_date DESC";
-
-    $stmt = mysqli_prepare($conn, $sql);
-
-    if (!$stmt) {
-        return [];
-    }
-
-    mysqli_stmt_bind_param($stmt, "s", $userName);
-    mysqli_stmt_execute($stmt);
-
-    $result = mysqli_stmt_get_result($stmt);
     $complaints = [];
-
-    while ($row = mysqli_fetch_assoc($result)) {
+    while ($row = $result->fetch_assoc()) {
         $complaints[] = $row;
     }
-
-    mysqli_stmt_close($stmt);
-
     return $complaints;
 }
-?>
