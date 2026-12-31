@@ -7,7 +7,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Super Hostel Management System</title>
 
-    <link rel="stylesheet" href="/Super_Hostel/public/css/home.css">
+    <link rel="stylesheet" href="public/css/home.css">
 </head>
 
 <body>
@@ -16,12 +16,12 @@
         <h2>Super Hostel</h2>
 
         <div class="navlinks">
-            <a href="/Super_Hostel/index.php">Home</a>
+            <a href="index.php">Home</a>
             <a href="#services">Services</a>
             <a href="#about">About Us</a>
             <a href="#contact">Contact</a>
-            <a href="/Super_Hostel/login.html" class="login">Log In</a>
-            <a href="/Super_Hostel/registration.html" class="register">Register</a>
+            <a href="index.php?page=login" class="login">Log In</a>
+            <a href="index.php?page=register" class="register">Register</a>
         </div>
     </nav>
 
@@ -38,7 +38,7 @@
             <a href="#services" class="button">Explore Services</a>
         </div>
 
-        <img src="/Super_Hostel/public/images/hostel.jpg" alt="Hostel">
+        <img src="public/images/hostel.jpg" alt="Hostel">
     </section>
 
     <section class="services" id="services">

@@ -70,7 +70,7 @@ function getTotalStaffTasks()
 }
 
 
-// Add Cleaning Schedule
+
 function addCleaningSchedule($area, $day, $staff)
 {
     global $conn;
@@ -87,7 +87,7 @@ function addCleaningSchedule($area, $day, $staff)
 }
 
 
-// Add Laundry Service
+
 function addLaundryService($name, $day, $status)
 {
     global $conn;
@@ -104,7 +104,7 @@ function addLaundryService($name, $day, $status)
 }
 
 
-// Add Meal Menu
+
 function addMealMenu($day, $breakfast, $lunch, $dinner)
 {
     global $conn;
@@ -121,7 +121,7 @@ function addMealMenu($day, $breakfast, $lunch, $dinner)
 }
 
 
-// Add Staff Task
+
 function addStaffTask($name, $staff, $day, $status)
 {
     global $conn;

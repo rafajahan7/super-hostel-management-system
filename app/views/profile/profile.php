@@ -7,7 +7,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>My Profile</title>
 
-    <link rel="stylesheet" href="/Super_Hostel/public/css/profile.css">
+    <link rel="stylesheet" href="public/css/profile.css">
 </head>
 
 <body>
@@ -29,7 +29,7 @@
             </div>
 
             <div class="image">
-                <img src="/Super_Hostel/public/images/hostel.png"
+                <img src="public/images/hostel.png"
                      alt="Hostel Building">
             </div>
 
@@ -144,7 +144,7 @@
 
     </div>
 
-    <script src="/Super_Hostel/public/js/profile.js"></script>
+    <script src="public/js/profile.js"></script>
 
 </body>
 </html>

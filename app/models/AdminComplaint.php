@@ -2,6 +2,14 @@
 
 require_once __DIR__ . "/../../config/db.php";
 
+function assignComplaint($id, $staff)
+{
+    global $conn;
+    $stmt = mysqli_prepare($conn, "UPDATE complaints SET assigned_staff = ? WHERE id = ?");
+    mysqli_stmt_bind_param($stmt, "si", $staff, $id);
+    return mysqli_stmt_execute($stmt);
+}
+
 
 function getAllComplaints()
 {

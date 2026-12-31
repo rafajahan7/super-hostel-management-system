@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Hostel Administrator Dashboard</title>
-    <link rel="stylesheet" href="/Super_Hostel/public/css/admin.css">
+    <link rel="stylesheet" href="public/css/admin.css">
 </head>
 <body>
 
@@ -13,14 +13,15 @@
         <h2>Super Hostel</h2>
         <p>ADMIN PANEL</p>
 
-        <a href="/Super_Hostel/index.php?page=admin">Dashboard</a>
+        <a href="index.php?page=admin">Dashboard</a>
         <a href="#users">User Accounts</a>
         <a href="#staff">Staff Members</a>
-        <a href="/Super_Hostel/index.php?page=service">Service Management</a>
-        <a href="/Super_Hostel/index.php?page=complaints">Complaints and Reports</a>
+        <a href="index.php?page=service">Service Management</a>
+        <a href="index.php?page=complaints">Complaints and Reports</a>
         <a href="#about">About Hostel</a>
-        <a href="/Super_Hostel/index.php?page=profile">My Profile</a>
-        <a href="/Super_Hostel/index.php">Visit Homepage</a>
+        <a href="index.php?page=profile">My Profile</a>
+        <a href="index.php">Visit Homepage</a>
+        <a href="index.php?page=logout">Log out</a>
     </nav>
 
     <div class="main">
@@ -51,7 +52,7 @@
                 <a href="#staff" class="viewButton">Manage Staff</a>
             </div>
 
-            <img src="/Super_Hostel/public/images/hostel.jpg"
+            <img src="public/images/hostel.jpg"
                  alt="Super Hostel Building"
                  class="image">
         </section>
@@ -149,7 +150,7 @@
                 <p><?php echo htmlspecialchars($message); ?></p>
             <?php } ?>
 
-            <form method="POST" action="/Super_Hostel/index.php?page=admin">
+            <form method="POST" action="index.php?page=admin">
 
                 <input type="text" name="full_name"
                        placeholder="Full Name" required>
@@ -271,7 +272,7 @@
                         food and laundry.
                     </p>
 
-                    <a href="/Super_Hostel/index.php?page=service"
+                    <a href="index.php?page=service"
                        class="viewButton">
                         Manage Services
                     </a>
@@ -285,7 +286,7 @@
                         service issues.
                     </p>
 
-                    <a href="/Super_Hostel/index.php?page=complaints"
+                    <a href="index.php?page=complaints"
                        class="viewButton">
                         View Complaints
                     </a>

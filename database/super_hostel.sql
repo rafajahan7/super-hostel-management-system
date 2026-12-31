@@ -32,7 +32,7 @@ CREATE TABLE `cleaning_schedules` (
   `area` varchar(100) DEFAULT NULL,
   `cleaning_day` varchar(30) DEFAULT NULL,
   `assigned_staff` varchar(100) DEFAULT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Dumping data for table `cleaning_schedules`
@@ -57,7 +57,7 @@ CREATE TABLE `complaints` (
   `complaint_description` text DEFAULT NULL,
   `complaint_date` date DEFAULT NULL,
   `complaint_status` varchar(30) DEFAULT 'Pending'
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Dumping data for table `complaints`
@@ -80,7 +80,7 @@ CREATE TABLE `laundry_services` (
   `service_name` varchar(100) DEFAULT NULL,
   `available_day` varchar(100) DEFAULT NULL,
   `service_status` varchar(30) DEFAULT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Dumping data for table `laundry_services`
@@ -102,7 +102,7 @@ CREATE TABLE `meal_menus` (
   `breakfast` varchar(150) DEFAULT NULL,
   `lunch` varchar(150) DEFAULT NULL,
   `dinner` varchar(150) DEFAULT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Dumping data for table `meal_menus`
@@ -127,7 +127,7 @@ CREATE TABLE `staff_tasks` (
   `assigned_staff` varchar(100) DEFAULT NULL,
   `due_day` varchar(30) DEFAULT NULL,
   `task_status` varchar(30) DEFAULT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Dumping data for table `staff_tasks`
@@ -157,7 +157,7 @@ CREATE TABLE `users` (
   `address` text DEFAULT NULL,
   `role` varchar(30) DEFAULT NULL,
   `account_status` varchar(20) DEFAULT 'Active'
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Dumping data for table `users`
