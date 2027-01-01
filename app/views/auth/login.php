@@ -9,7 +9,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $email = trim($_POST["email"] ?? "");
     $password = $_POST["password"] ?? "";
    
-    $roles = array("administrator" => "Admin", "user" => "user", "staff" => "Staff", "accountant" => "Accountant");
+    $roles = array("administrator" => "Admin", "user" => "Student", "staff" => "Staff", "accountant" => "Accountant");
     $role = $roles[$_POST["role"] ?? ""] ?? "";
 
     $stmt = $conn->prepare("SELECT id, full_name, password, role FROM users WHERE email = ? AND account_status = 'Active'");

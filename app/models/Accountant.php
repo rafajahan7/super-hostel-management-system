@@ -13,7 +13,7 @@ function runQuery($sql, $types = "", ...$values)
 
 function getStudents()
 {
-    return runQuery("SELECT id, full_name FROM users WHERE role = 'user' ORDER BY full_name");
+    return runQuery("SELECT id, full_name FROM users WHERE role = 'Student' ORDER BY full_name");
 }
 
 function getPaidByStudent($month)
