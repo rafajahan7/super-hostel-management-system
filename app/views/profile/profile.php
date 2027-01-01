@@ -58,7 +58,11 @@ if (isset($_POST["save_profile"])) {
     } elseif (
         !preg_match('/^\d{4}-\d{2}-\d{2}$/', $dob) ||
         $dob >= date("Y-m-d") ||
-        !checkdate((int)substr($dob, 5, 2), (int)substr($dob, 8, 2), (int)substr($dob, 0, 4))
+        !checkdate(
+            (int)substr($dob, 5, 2),
+            (int)substr($dob, 8, 2),
+            (int)substr($dob, 0, 4)
+        )
     ) {
         $error = "Date of birth must be in the past.";
     } elseif ($taken) {
@@ -163,6 +167,7 @@ if (isset($_POST["save_profile"]) && $error != "") {
 }
 
 $initial = strtoupper(substr(trim($user["full_name"] ?? "U"), 0, 1));
+
 if ($initial == "") {
     $initial = "U";
 }
@@ -173,7 +178,7 @@ if ($initial == "") {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Profile | Super Hostel</title>
+    <title>User Profile | Super Hostel</title>
 
     <link rel="stylesheet" href="public/css/profile.css">
 </head>
@@ -181,14 +186,18 @@ if ($initial == "") {
 <body>
     <div class="main">
 
-        <h1>My Profile</h1>
+        <h1>User Profile</h1>
         <p class="page-description">
             View and manage your personal account information.
         </p>
 
         <div class="top-links">
             <a href="<?php echo htmlspecialchars($home, ENT_QUOTES, 'UTF-8'); ?>">
-                Back to Dashboard
+                Back to Home Page
+            </a>
+            <span>|</span>
+            <a href="index.php?page=user-dashboard">
+                User Dashboard
             </a>
             <span>|</span>
             <a href="index.php?page=logout">Log out</a>

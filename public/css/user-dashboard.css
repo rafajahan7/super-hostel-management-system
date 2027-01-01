@@ -1,0 +1,249 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f1f6fd;
+    color: #102b4c;
+}
+
+.sidebar {
+    width: 250px;
+    height: 100vh;
+    position: fixed;
+    top: 0;
+    left: 0;
+    background: #102b4c;
+    padding: 30px 18px;
+}
+
+.sidebar h2 {
+    color: #ffffff;
+    font-size: 22px;
+    margin-bottom: 35px;
+    padding-left: 10px;
+}
+
+.sidebar a {
+    display: block;
+    color: #dbe7f5;
+    text-decoration: none;
+    padding: 14px 16px;
+    margin-bottom: 8px;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+    background: #284c75;
+    color: #ffffff;
+}
+
+.main {
+    margin-left: 250px;
+    padding: 35px;
+}
+
+.page-header {
+    margin-bottom: 25px;
+}
+
+.page-header h1 {
+    font-size: 30px;
+    margin-bottom: 8px;
+}
+
+.page-header p,
+.section-heading p,
+.card p {
+    color: #64758b;
+}
+
+.page-header p {
+    font-size: 15px;
+}
+
+.welcome {
+    background: #102b4c;
+    color: #ffffff;
+    padding: 35px;
+    border-radius: 14px;
+    margin-bottom: 35px;
+    box-shadow: 0 5px 18px rgba(16, 43, 76, 0.12);
+}
+
+.welcome p:first-child {
+    color: #b8d4f6;
+    font-size: 12px;
+    margin-bottom: 14px;
+}
+
+.welcome h2 {
+    font-size: 28px;
+    margin-bottom: 12px;
+}
+
+.welcome p:last-child {
+    color: #e0eaf7;
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+.section-heading {
+    margin-bottom: 20px;
+}
+
+.section-heading h2 {
+    font-size: 23px;
+    margin-bottom: 7px;
+}
+
+.section-heading p {
+    font-size: 14px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+}
+
+.card {
+    background: #ffffff;
+    padding: 26px;
+    border-radius: 13px;
+    border: 1px solid #e2eaf4;
+    box-shadow: 0 4px 14px rgba(16, 43, 76, 0.06);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px rgba(16, 43, 76, 0.12);
+}
+
+.card-icon {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 11px;
+    margin-bottom: 20px;
+}
+
+.card-icon h3 {
+    font-size: 20px;
+}
+
+.booking-card .card-icon {
+    background: #e3edff;
+    color: #2459a9;
+}
+
+.meals-card .card-icon {
+    background: #dff5ec;
+    color: #167653;
+}
+
+.complaints-card .card-icon {
+    background: #fff0d8;
+    color: #a65d00;
+}
+
+.profile-card .card-icon {
+    background: #f0e7ff;
+    color: #7541b5;
+}
+
+.card h2 {
+    font-size: 21px;
+    margin-bottom: 12px;
+}
+
+.card p {
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+
+.card a {
+    display: inline-block;
+    text-decoration: none;
+    color: #2459a9;
+    font-size: 14px;
+    font-weight: bold;
+    padding: 10px 0;
+}
+
+.card a:hover {
+    color: #102b4c;
+}
+
+.footer {
+    margin-top: 35px;
+    padding: 20px 0;
+    border-top: 1px solid #dce5f0;
+    color: #64758b;
+    font-size: 13px;
+    text-align: center;
+}
+
+@media screen and (max-width: 900px) {
+    .sidebar {
+        width: 200px;
+    }
+
+    .main {
+        margin-left: 200px;
+        padding: 25px;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media screen and (max-width: 600px) {
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+    }
+
+    .sidebar h2 {
+        margin-bottom: 18px;
+    }
+
+    .sidebar a {
+        display: inline-block;
+        padding: 10px;
+        margin: 3px;
+    }
+
+    .main {
+        margin-left: 0;
+        padding: 20px;
+    }
+
+    .page-header h1 {
+        font-size: 25px;
+    }
+
+    .welcome {
+        padding: 25px;
+    }
+
+    .welcome h2 {
+        font-size: 23px;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+}
