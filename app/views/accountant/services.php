@@ -31,9 +31,9 @@
             </form>
         </section>
         <section class="management">
-            <div class="heading"><div><h2>Service Charges of All Students</h2></div></div>
+            <div class="heading"><div><h2>Service Charges of All Users</h2></div></div>
             <div class="table-container"><table id="chargeTable">
-                <tr><th>Student</th><th>Meals</th><th>Laundry</th><th>Cleaning</th><th>Other</th><th>Total</th></tr>
+                <tr><th>User</th><th>Meals</th><th>Laundry</th><th>Cleaning</th><th>Other</th><th>Total</th></tr>
                 <?php foreach ($rows as $r) { ?>
                 <tr><td><?= htmlspecialchars($r["name"]) ?></td><td><?= $r["meals"] ?></td><td><?= $r["laundry"] ?></td><td><?= $r["cleaning"] ?></td><td><?= $r["other"] ?></td><td><b><?= $r["service"] ?></b></td></tr>
                 <?php } ?>

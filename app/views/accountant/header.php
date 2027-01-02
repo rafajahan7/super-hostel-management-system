@@ -33,7 +33,7 @@
                 </div>
                 <?php if ($page == "accountant-services") { ?>
                 <div class="form-group">
-                    <label for="student">Student</label>
+                    <label for="student">User</label>
                     <select id="student" name="student">
                         <?php foreach ($students as $s) { ?>
                         <option value="<?= $s["id"] ?>" <?= $s["id"] == $userId ? "selected" : "" ?>><?= htmlspecialchars($s["full_name"]) ?></option>

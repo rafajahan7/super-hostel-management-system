@@ -4,7 +4,7 @@
             <form id="paymentForm" novalidate method="post" action="index.php?page=accountant-fees&month=<?= $month ?>">
                 <input type="hidden" name="csrf" value="<?= $_SESSION["csrf"] ?>">
                 <div class="form-group">
-                    <label for="payer">Student</label>
+                    <label for="payer">User</label>
                     <select id="payer" name="student">
                         <?php foreach ($students as $s) { ?>
                         <option value="<?= $s["id"] ?>" <?= $s["id"] == $userId ? "selected" : "" ?>><?= htmlspecialchars($s["full_name"]) ?></option>
@@ -36,9 +36,9 @@
             </form>
         </section>
         <section class="management">
-            <div class="heading"><div><h2>Student Balances</h2></div></div>
+            <div class="heading"><div><h2>User Balances</h2></div></div>
             <div class="table-container"><table id="balanceTable">
-                <tr><th>Student</th><th>Total Fee</th><th>Paid</th><th>Outstanding</th></tr>
+                <tr><th>User</th><th>Total Fee</th><th>Paid</th><th>Outstanding</th></tr>
                 <?php foreach ($rows as $r) { ?>
                 <tr><td><?= htmlspecialchars($r["name"]) ?></td><td><?= MONTHLY_FEE ?></td><td><?= $r["paid"] ?></td><td><?= $r["due"] ?></td></tr>
                 <?php } ?>
@@ -47,7 +47,7 @@
         <section class="management">
             <div class="heading"><div><h2>Payment History</h2></div></div>
             <div class="table-container"><table id="historyTable">
-                <tr><th>Date</th><th>Student</th><th>Amount</th><th>Method</th></tr>
+                <tr><th>Date</th><th>User</th><th>Amount</th><th>Method</th></tr>
                 <?php foreach ($payments as $p) { ?>
                 <tr><td><?= $p["pay_date"] ?></td><td><?= htmlspecialchars($p["full_name"]) ?></td><td><?= $p["amount"] ?></td><td><?= htmlspecialchars($p["method"]) ?></td></tr>
                 <?php } ?>

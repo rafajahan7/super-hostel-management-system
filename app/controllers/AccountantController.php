@@ -42,7 +42,7 @@ if ($isPost && !hash_equals($_SESSION["csrf"], input("csrf"))) {
     $amount = wholeNumber($old["amount"], 1, MONTHLY_FEE);
     $date = DateTime::createFromFormat("Y-m-d", $old["pay_date"]);
 
-    if (!in_array($userId, $ids)) $errors["student"] = "Please select a student.";
+    if (!in_array($userId, $ids)) $errors["student"] = "Please select a user.";
     if ($amount === false) $errors["amount"] = "Enter a whole amount from 1 to " . MONTHLY_FEE . ".";
     else if ($amount > $due) $errors["amount"] = "Only Tk $due is due for this month.";
     if (!$date || $date->format("Y-m-d") !== $old["pay_date"]) $errors["pay_date"] = "Please enter a valid payment date.";
@@ -55,7 +55,7 @@ if ($isPost && !hash_equals($_SESSION["csrf"], input("csrf"))) {
         $old = array("amount" => "", "pay_date" => "", "method" => "Cash");
     }
 } else if ($isPost && isset($_POST["save_charge"])) {
-    if (!in_array($userId, $ids)) $errors["student"] = "Please select a student.";
+    if (!in_array($userId, $ids)) $errors["student"] = "Please select a user.";
 
     $numbers = array();
     foreach (array("laundry", "cleaning", "other") as $field) {
